@@ -13,7 +13,7 @@
     "medusa"
   ],
   "scripts": {
-    "build": "medusa build",
+    "build": "medusa build && cp -R patches .medusa/server/",
     "seed": "medusa exec ./src/scripts/seed.ts",
     "seed:catalog": "medusa exec ./src/scripts/seed-catalog.ts",
     "seed:dev-shipping": "medusa exec ./src/scripts/seed-dev-shipping.ts",
@@ -74,6 +74,11 @@
   },
   "engines": {
     "node": "24.x"
+  },
+  "pnpm": {
+    "patchedDependencies": {
+      "@medusajs/dashboard@2.15.5": "patches/@medusajs__dashboard@2.15.5.patch"
+    }
   },
   "packageManager": "pnpm@10.15.1"
 }

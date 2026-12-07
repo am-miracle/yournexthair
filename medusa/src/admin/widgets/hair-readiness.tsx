@@ -109,12 +109,17 @@ const FormField: React.FC<{
   }
 
   if (field.type === "enum" && field.enumValues) {
+    const selectedValue = String(value ?? "")
+    const previousValue = field.enumValues.includes(selectedValue) ? undefined : selectedValue
+
     return (
       <div>
         {label}
-        <Select value={String(value ?? "")} onValueChange={(v) => onChange(v || null)}>
+        <Select value={selectedValue} onValueChange={(v) => onChange(v || null)}>
           <Select.Trigger>
-            <Select.Value placeholder={`Select ${field.label.toLowerCase()}`} />
+            <Select.Value placeholder={`Select ${field.label.toLowerCase()}`}>
+              {previousValue}
+            </Select.Value>
           </Select.Trigger>
           <Select.Content>
             {field.enumValues.map((opt) => (

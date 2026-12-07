@@ -1,0 +1,170 @@
+diff --git a/src/routes/products/product-create/components/product-create-variants-form/product-create-variants-form.tsx b/src/routes/products/product-create/components/product-create-variants-form/product-create-variants-form.tsx
+--- a/src/routes/products/product-create/components/product-create-variants-form/product-create-variants-form.tsx
++++ b/src/routes/products/product-create/components/product-create-variants-form/product-create-variants-form.tsx
+@@ -24,14 +24,16 @@
+
+ export const ProductCreateVariantsForm = ({
+   form,
+-  regions,
+   store,
+   pricePreferences,
+ }: ProductCreateVariantsFormProps) => {
+   const { setCloseOnEscape } = useRouteModal()
+
+   const currencyCodes = useMemo(
+-    () => store?.supported_currencies?.map((c) => c.currency_code) || [],
++    () =>
++      store?.supported_currencies
++        ?.map((currency) => currency.currency_code)
++        .filter((code) => code === "ngn" || code === "usd") || [],
+     [store]
+   )
+
+@@ -53,7 +55,6 @@
+   const columns = useColumns({
+     options,
+     currencies: currencyCodes,
+-    regions,
+     pricePreferences,
+   })
+
+@@ -89,12 +90,10 @@
+ const useColumns = ({
+   options,
+   currencies = [],
+-  regions = [],
+   pricePreferences = [],
+ }: {
+   options: ProductCreateOptionSchema[]
+   currencies?: string[]
+-  regions?: HttpTypes.AdminRegion[]
+   pricePreferences?: HttpTypes.AdminPricePreference[]
+ }) => {
+   const { t } = useTranslation()
+@@ -188,7 +187,7 @@
+         ProductCreateSchemaType
+       >({
+         currencies,
+-        regions,
++        regions: [],
+         pricePreferences,
+         getFieldName: (context, value) => {
+           if (context.column.id?.startsWith("currency_prices")) {
+@@ -199,6 +198,6 @@
+         t,
+       }),
+     ],
+-    [currencies, regions, options, pricePreferences, t]
++    [currencies, options, pricePreferences, t]
+   )
+ }
+diff --git a/dist/product-create-CODEKUJ3.mjs b/dist/product-create-CODEKUJ3.mjs
+--- a/dist/product-create-CODEKUJ3.mjs
++++ b/dist/product-create-CODEKUJ3.mjs
+@@ -1731,13 +1731,15 @@
+ import { jsx as jsx11 } from "react/jsx-runtime";
+ var ProductCreateVariantsForm = ({
+   form,
+-  regions,
+   store,
+   pricePreferences
+ }) => {
+   const { setCloseOnEscape } = useRouteModal();
+   const currencyCodes = useMemo3(
+-    () => store?.supported_currencies?.map((c) => c.currency_code) || [],
++    () =>
++      store?.supported_currencies
++        ?.map((currency) => currency.currency_code)
++        .filter((code) => code === "ngn" || code === "usd") || [],
+     [store]
+   );
+   const variants = useWatch3({
+@@ -1753,7 +1755,6 @@
+   const columns = useColumns2({
+     options,
+     currencies: currencyCodes,
+-    regions,
+     pricePreferences
+   });
+   const variantData = useMemo3(() => {
+@@ -1779,7 +1780,6 @@
+ var useColumns2 = ({
+   options,
+   currencies = [],
+-  regions = [],
+   pricePreferences = []
+ }) => {
+   const { t } = useTranslation8();
+@@ -1851,7 +1851,7 @@
+       }),
+       ...createDataGridPriceColumns({
+         currencies,
+-        regions,
++        regions: [],
+         pricePreferences,
+         getFieldName: (context, value) => {
+           if (context.column.id?.startsWith("currency_prices")) {
+@@ -1862,7 +1862,7 @@
+         t
+       })
+     ],
+-    [currencies, regions, options, pricePreferences, t]
++    [currencies, options, pricePreferences, t]
+   );
+ };
+
+diff --git a/dist/app.js b/dist/app.js
+--- a/dist/app.js
++++ b/dist/app.js
+@@ -127409,13 +127409,15 @@
+     import_jsx_runtime117 = require("react/jsx-runtime");
+     ProductCreateVariantsForm = ({
+       form,
+-      regions,
+       store,
+       pricePreferences
+     }) => {
+       const { setCloseOnEscape } = useRouteModal();
+       const currencyCodes = (0, import_react120.useMemo)(
+-        () => store?.supported_currencies?.map((c) => c.currency_code) || [],
++        () =>
++          store?.supported_currencies
++            ?.map((currency) => currency.currency_code)
++            .filter((code) => code === "ngn" || code === "usd") || [],
+         [store]
+       );
+       const variants = (0, import_react_hook_form17.useWatch)({
+@@ -127431,7 +127433,6 @@
+       const columns = useColumns3({
+         options,
+         currencies: currencyCodes,
+-        regions,
+         pricePreferences
+       });
+       const variantData = (0, import_react120.useMemo)(() => {
+@@ -127457,7 +127458,6 @@
+     useColumns3 = ({
+       options,
+       currencies: currencies2 = [],
+-      regions = [],
+       pricePreferences = []
+     }) => {
+       const { t: t5 } = (0, import_react_i18next65.useTranslation)();
+@@ -127529,7 +127529,7 @@
+           }),
+           ...createDataGridPriceColumns({
+             currencies: currencies2,
+-            regions,
++            regions: [],
+             pricePreferences,
+             getFieldName: (context, value) => {
+               if (context.column.id?.startsWith("currency_prices")) {
+@@ -127540,7 +127540,7 @@
+             t: t5
+           })
+         ],
+-        [currencies2, regions, options, pricePreferences, t5]
++        [currencies2, options, pricePreferences, t5]
+       );
+     };
+   }

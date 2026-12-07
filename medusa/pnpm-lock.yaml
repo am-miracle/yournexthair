@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@medusajs/dashboard@2.15.5':
+    hash: ee21024220c028af14db39edd364c58b63ab31e1eac53842b3e293df151eb839
+    path: patches/@medusajs__dashboard@2.15.5.patch
+
 importers:
 
   .:
@@ -9697,7 +9702,7 @@ snapshots:
     dependencies:
       '@medusajs/admin-shared': 2.15.5
       '@medusajs/admin-vite-plugin': 2.15.5(picomatch@4.0.4)(vite@5.4.21(@types/node@25.9.1))
-      '@medusajs/dashboard': 2.15.5(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(typescript@6.0.3)
+      '@medusajs/dashboard': 2.15.5(patch_hash=ee21024220c028af14db39edd364c58b63ab31e1eac53842b3e293df151eb839)(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(typescript@6.0.3)
       '@vitejs/plugin-react': 4.7.0(vite@5.4.21(@types/node@25.9.1))
       autoprefixer: 10.5.0(postcss@8.5.15)
       compression: 1.8.1
@@ -9876,7 +9881,7 @@ snapshots:
     dependencies:
       '@medusajs/framework': 2.15.5(@medusajs/cli@2.15.5(@types/node@25.9.1))(@types/node@25.9.1)(ioredis@5.11.0)(vite@5.4.21(@types/node@25.9.1))(zod@4.2.0)
 
-  '@medusajs/dashboard@2.15.5(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(typescript@6.0.3)':
+  '@medusajs/dashboard@2.15.5(patch_hash=ee21024220c028af14db39edd364c58b63ab31e1eac53842b3e293df151eb839)(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(typescript@6.0.3)':
     dependencies:
       '@ariakit/react': 0.4.29(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@babel/runtime': 7.29.7

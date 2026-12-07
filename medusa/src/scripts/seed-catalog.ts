@@ -272,7 +272,7 @@ export default async function seedCatalog({ container, args }: ExecArgs) {
                       ? "Cambodian"
                       : "Brazilian",
               hair_family: "Processed",
-              texture: entry.type === "Closures" ? "Body Wave" : "Straight",
+              texture: entry.type === "Closures" ? "Wavy" : "Straight",
               color: entry.color,
               length_in_inches: entry.length,
               fulfillment_mode: "ready_to_ship",

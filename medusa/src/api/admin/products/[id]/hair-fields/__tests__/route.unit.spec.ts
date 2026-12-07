@@ -55,6 +55,13 @@ describe("GET /admin/products/:id/hair-fields", () => {
     ]
     expect(body.productForm).toBe("wig")
     expect(body.missingRequired).toHaveLength(0)
+    expect(body.fields.find((f) => f.field === "hair_family")).toMatchObject({
+      enumValues: ["Virgin", "Raw", "Processed"],
+    })
+    expect(body.fields.find((f) => f.field === "texture")).toMatchObject({
+      enumValues: ["Curl", "Straight", "Wavy"],
+      value: "Body Wave",
+    })
   })
 
   it("returns no hidden fields in the fields list", async () => {
@@ -147,7 +154,7 @@ describe("POST /admin/products/:id/hair-fields", () => {
     }
     const req = {
       params: { id: "prod_123" },
-      body: { texture: "Body Wave", hair_family: "Virgin" },
+      body: { texture: "Wavy", hair_family: "Raw" },
       scope: { resolve: jest.fn().mockReturnValue(productService) },
     }
     const res = createRes()
@@ -159,8 +166,8 @@ describe("POST /admin/products/:id/hair-fields", () => {
     ]
     expect(update.metadata).toHaveProperty("hair_origin", "Brazilian")
     expect(update.metadata).toHaveProperty("some_other_key", "preserve_me")
-    expect(update.metadata).toHaveProperty("texture", "Body Wave")
-    expect(update.metadata).toHaveProperty("hair_family", "Virgin")
+    expect(update.metadata).toHaveProperty("texture", "Wavy")
+    expect(update.metadata).toHaveProperty("hair_family", "Raw")
     expect(res.status).toHaveBeenCalledWith(200)
     expect(res.json).toHaveBeenCalledWith({ ok: true })
   })

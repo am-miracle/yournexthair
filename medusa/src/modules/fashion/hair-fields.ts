@@ -25,11 +25,11 @@ export const HAIR_FIELD_DEFS: Record<string, HairFieldDef> = {
     label: "Hair Origin",
     enumValues: ["Brazilian", "Peruvian", "Indian", "Cambodian", "Malaysian"],
   },
-  hair_family: { type: "enum", label: "Hair Family", enumValues: ["Virgin", "Remy", "Processed"] },
+  hair_family: { type: "enum", label: "Hair Family", enumValues: ["Virgin", "Raw", "Processed"] },
   texture: {
     type: "enum",
     label: "Texture",
-    enumValues: ["Straight", "Body Wave", "Deep Wave", "Loose Wave", "Kinky Curly", "Water Wave"],
+    enumValues: ["Curl", "Straight", "Wavy"],
   },
   fulfillment_mode: { type: "enum", label: "Fulfilment", enumValues: ["ready_to_ship", "custom"] },
   color: { type: "string", label: "Colour" },
